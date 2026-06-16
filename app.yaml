@@ -1,0 +1,18 @@
+command: ["python", "app.py"]
+
+resources:
+  - name: requirements
+    type: file
+    source: requirements.txt
+
+env:
+  - name: DATABRICKS_HOST
+    value: "https://dbc-7069c1fb-09b4.cloud.databricks.com"
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: "fa484ea36eb7e3be"
+  - name: DATABRICKS_LOAD_REMOTE
+    value: "true"
+  - name: DATABRICKS_QUERY_WAIT_TIMEOUT
+    value: "50s"
+  - name: MODEL_ENDPOINT_NAME
+    value: "mas-1404d73c-endpoint"

@@ -1,0 +1,28 @@
+bundle:
+  name: hackathon
+
+resources:
+  apps:
+    hackathon:
+      name: hackathon
+      description: "Facility Data Quality Management Dashboard"
+      source_code_path: .
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: fa484ea36eb7e3be
+            permission: CAN_USE
+      config:
+        command:
+          - python
+          - app.py
+        env:
+          - name: DATABRICKS_WAREHOUSE_ID
+            value_from: sql-warehouse
+
+targets:
+  dev:
+    default: true
+    workspace:
+      host: https://dbc-7069c1fb-09b4.cloud.databricks.com
+      profile: hackathon
